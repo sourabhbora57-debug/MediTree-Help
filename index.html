@@ -660,19 +660,19 @@
         <input type="number" id="pDiscount" min="0" max="100" placeholder="0" value="0" oninput="updateTotal()">
       </div>
 
-      <!-- Collection Charge Selector & Custom Input -->
+      <!-- Collection Charge Selector & Custom Input (Default ₹0) -->
       <div class="form-group">
         <label>Home Collection Charge *</label>
         <div class="collection-row">
           <select id="pCollectionCharge" onchange="handleCollectionChargeChange()">
-            <option value="0">Free / Clinic (₹0)</option>
+            <option value="0" selected>Free / Clinic (₹0)</option>
             <option value="50">Local / Town (₹50)</option>
-            <option value="100" selected>Standard (₹100)</option>
+            <option value="100">Standard (₹100)</option>
             <option value="150">Outskirts (₹150)</option>
             <option value="200">Long Distance (₹200)</option>
             <option value="custom">Custom...</option>
           </select>
-          <input type="number" id="pCustomCharge" placeholder="মাচুল (₹)" style="display: none;" oninput="updateTotal()" min="0" value="100">
+          <input type="number" id="pCustomCharge" placeholder="মাচুল (₹)" style="display: none;" oninput="updateTotal()" min="0" value="0">
         </div>
       </div>
 
@@ -764,9 +764,9 @@
     <div>
       <div style="font-size: 11px; color: #94a3b8; font-weight: 500;">
         Selected: <strong id="selectedCount" style="color: #38bdf8;">0</strong> Tests 
-        <span id="footerChargeBadge" style="color: #cbd5e1; font-size: 10.5px;">(+ ₹100 Col.)</span>
+        <span id="footerChargeBadge" style="color: #cbd5e1; font-size: 10.5px;">(+ ₹0 Col.)</span>
       </div>
-      <div style="font-size: 17px; font-weight: 800;">Total: ₹<span id="totalDisplay">100</span></div>
+      <div style="font-size: 17px; font-weight: 800;">Total: ₹<span id="totalDisplay">0</span></div>
     </div>
     <button class="btn-submit" onclick="generateReceipt()">Booking Receipt</button>
   </div>
@@ -1514,8 +1514,8 @@ _Your Health, Our Responsibility._
       document.getElementById('pPaidAmount').value = '0';
       document.getElementById('pDueAmount').value = '0';
       document.getElementById('pDiscount').value = '0';
-      document.getElementById('pCollectionCharge').value = '100';
-      document.getElementById('pCustomCharge').value = '100';
+      document.getElementById('pCollectionCharge').value = '0';
+      document.getElementById('pCustomCharge').value = '0';
       document.getElementById('pCustomCharge').style.display = 'none';
       document.getElementById('searchTest').value = '';
       removePrescription();
